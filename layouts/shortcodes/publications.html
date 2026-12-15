@@ -1,0 +1,48 @@
+{{- /* The bibliography uses one brace-delimited field per line. */ -}}
+{{- $bib := readFile "static/publications.bib" -}}
+{{- $papers := slice -}}
+{{- $years := slice -}}
+{{- range findRE `(?ms)^@\w+\{.*?^\}` $bib -}}
+  {{- $paper := newScratch -}}
+  {{- $paper.Set "raw" . -}}
+  {{- range findRESubmatch `(?m)^[ \t]*(\w+)\s*=\s*\{(.*)\}[ \t]*,?\s*$` . -}}
+    {{- $paper.Set (lower (index . 1)) (htmlUnescape (index . 2)) -}}
+  {{- end -}}
+  {{- $entry := $paper.Values -}}
+  {{- if not (and $entry.year $entry.title $entry.author) -}}
+    {{- errorf "Missing publication fields in %s" . -}}
+  {{- end -}}
+  {{- $papers = $papers | append $entry -}}
+  {{- $years = $years | append $entry.year -}}
+{{- end -}}
+{{- if or (not $papers) (ne (len $papers) (len (findRE `(?m)^@` $bib))) -}}
+  {{- errorf "Could not parse all entries in static/publications.bib" -}}
+{{- end -}}
+
+<div id="bibtex_display">
+  {{ range sort (uniq $years) "value" "desc" }}
+    <h2>{{ . }}</h2>
+    <ul>
+      {{ range where $papers "year" . }}
+        {{- $authors := slice -}}
+        {{- range split .author " and " -}}
+          {{- $authors = $authors | append (replaceRE `^([^,]+),\s*(.+)$` "$2 $1" .) -}}
+        {{- end -}}
+        <li>
+          {{ delimit $authors ", " " and " }}.
+          <b class="pub-title">{{ .title }}</b>.
+          {{ with .journal }}<em>{{ . }}</em>.{{ end }}
+          {{ with .booktitle }}In <em>{{ . }}</em>.{{ end }}
+          <div class="pub-links">
+            {{ with .url }}{{ if not (in . "arxiv.org") }}<a href="{{ . }}">Paper</a>{{ end }}{{ end }}
+            {{ with .eprint }}<a href="https://arxiv.org/abs/{{ . }}">arXiv</a>{{ end }}
+            <details>
+              <summary>BibTeX</summary>
+              <pre><code>{{ htmlUnescape .raw }}</code></pre>
+            </details>
+          </div>
+        </li>
+      {{ end }}
+    </ul>
+  {{ end }}
+</div>
