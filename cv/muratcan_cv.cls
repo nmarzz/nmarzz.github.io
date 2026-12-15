@@ -76,7 +76,7 @@
 }
 
 \newcommand{\contact}{%
-        {\small \@address \cps \@mobile \cps \@mail%
+        {\small \@address \cps \@mail%
         \\%
         \linkedinview \cps \githubview \cps \websiteview\\ 
         } % 
