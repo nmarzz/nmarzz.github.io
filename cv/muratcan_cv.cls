@@ -174,9 +174,9 @@ Position: & \@claimedposition \\
 
 \newcommand\createskills[1]{%
 \explanationdetail{
-  \begin{tabular}{r >{\raggedright\arraybackslash}p{0.78\linewidth}}
+  \begin{tabular}{@{}r@{\quad}>{\raggedright\arraybackslash}p{0.76\linewidth}@{}}
     \makeatletter
-    \@for\thisitem:=#1\do{\thisitem\\[0.1cm]}
+    \@for\thisitem:=#1\do{\thisitem\\[1pt]}
     \makeatother
     \end{tabular}
 }

@@ -21,12 +21,13 @@
 
 \setthemecolor{blue} %you can play with color of the template (red is also nice..)
 
+\ifnum\industryversion=1\linespread{0.98}\fi
 \begin{document}
 %Set variables
 %You can add sections, texts, explanations just by copying the style below. Replace the dummy texts "\lipsum[1][x-x]\par" with actual texts.
 %Create header
 \headerview
-\vspace{1ex}
+\ifnum\industryversion=0\vspace{1ex}\fi
 %Sections
 %
 % Summary
@@ -65,7 +66,7 @@
     \explanation{Bachelor of Science - Honours in Mathematics and Minor in Data Science} 
     \begin{itemize}
         \footnotesize {
-         \coloreditem Cumulative GPA: 4.33/4.33
+         \coloreditem Mathematics average: 91.6\% (A+)
          }
     \end{itemize}
     
@@ -88,8 +89,28 @@
     
     \newcommand{\skilltwo}{\createskill{Modelling}{Covariance estimation in high dimensions \cpshalf particle filters \& data assimilation \cpshalf optimizer \& training dynamics \cpshalf scaling laws}}
     
-    \createskills{\skillone,\skilltwo}
+    \newcommand{\skillthree}{\createskill{Programming research}{Python, JAX, GPU-accelerated numerical experiments.}}
+
+    \createskills{\skillone,\skilltwo,\skillthree}
 \fi
+
+\section{Publications}
+
+\begin{itemize}
+         \footnotesize{
+         \coloreditem \venue{NeurIPS 2026} \href{https://arxiv.org/abs/2605.09552}{\textbf{Phases of Muon: When Muon Eclipses SignSGD}} --- E. Paquette, \textbf{Marshall}, Benigni, Wang, Agarwala, C. Paquette
+
+         \coloreditem \venue{ICML 2025} \href{https://openreview.net/forum?id=MQpAF3Z1YD}{\textbf{Exact Risk Curves of signSGD in High-Dimensions: Quantifying Preconditioning and Noise-Compression Effects}} --- Xiao, \textbf{Marshall}, Agarwala, Paquette
+
+         \coloreditem \venue{ICLR 2025} \href{https://openreview.net/forum?id=jmN1zXMq0O}{\textbf{To Clip or Not to Clip: the Dynamics of SGD with Gradient Clipping in High-Dimensions}} --- \textbf{Marshall}, Xiao, Agarwala, Paquette
+
+         \coloreditem \venue{ICLR 2022} \href{https://openreview.net/forum?id=nRj0NcmSuxb}{\textbf{FairCal: Fairness Calibration for Face Verification}} --- Salvador, Cairns, Voleti, \textbf{Marshall}, Oberman
+
+         \coloreditem \venue{AIMS Math. 2022} \href{http://dx.doi.org/10.3934/math.2022311}{\textbf{Transient prophylaxis and multiple epidemic waves}} --- Tyson, \textbf{Marshall}, Baumgaertner
+
+         \coloreditem \venue{Comput. Math. Appl. 2022} \href{http://dx.doi.org/10.1016/j.camwa.2021.05.026}{\textbf{Model and Data Reduction for Data Assimilation: Particle Filters Employing Projected Forecasts and Data with Application to a Shallow Water Model}} --- Albarakati, Budi\v{s}i\'c, Crocker, Glass-Klaiber, Iams, Maclean, \textbf{Marshall}, Roberts, Van Vleck {\scriptsize \textit{(equal contribution, sorted by last name)}}
+         }
+\end{itemize}
 
 \section{Industry Experience}
     \datedexperience{Microsoft + Nuance}{2023 Summer} 
@@ -130,24 +151,6 @@
          }
      \end{itemize}
     
-\section{Publications}
-
-\begin{itemize}
-         \footnotesize{
-         \coloreditem \venue{NeurIPS 2026} \href{https://arxiv.org/abs/2605.09552}{\textbf{Phases of Muon: When Muon Eclipses SignSGD}} --- E. Paquette, \textbf{Marshall}, Benigni, Wang, Agarwala, C. Paquette
-
-         \coloreditem \venue{ICML 2025} \href{https://openreview.net/forum?id=MQpAF3Z1YD}{\textbf{Exact Risk Curves of signSGD in High-Dimensions: Quantifying Preconditioning and Noise-Compression Effects}} --- Xiao, \textbf{Marshall}, Agarwala, Paquette
-
-         \coloreditem \venue{ICLR 2025} \href{https://openreview.net/forum?id=jmN1zXMq0O}{\textbf{To Clip or Not to Clip: the Dynamics of SGD with Gradient Clipping in High-Dimensions}} --- \textbf{Marshall}, Xiao, Agarwala, Paquette
-
-         \coloreditem \venue{ICLR 2022} \href{https://openreview.net/forum?id=nRj0NcmSuxb}{\textbf{FairCal: Fairness Calibration for Face Verification}} --- Salvador, Cairns, Voleti, \textbf{Marshall}, Oberman
-
-         \coloreditem \venue{AIMS Math. 2022} \href{http://dx.doi.org/10.3934/math.2022311}{\textbf{Transient prophylaxis and multiple epidemic waves}} --- Tyson, \textbf{Marshall}, Baumgaertner
-
-         \coloreditem \venue{Comput. Math. Appl. 2022} \href{http://dx.doi.org/10.1016/j.camwa.2021.05.026}{\textbf{Model and Data Reduction for Data Assimilation: Particle Filters Employing Projected Forecasts and Data with Application to a Shallow Water Model}} --- Albarakati, Budi\v{s}i\'c, Crocker, Glass-Klaiber, Iams, Maclean, \textbf{Marshall}, Roberts, Van Vleck {\scriptsize \textit{(equal contribution, sorted by last name)}}
-         }
-\end{itemize}
-
 % Experience
 \section{Teaching and Mentorship}
     \datedexperience{Course Instructor --- Intermediate Calculus}{2026}
